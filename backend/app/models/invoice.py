@@ -34,6 +34,7 @@ class Invoice(Base):
 
     currency = Column(String(10), default="INR")
 
+    extracted_text = Column(Text, nullable=True)
     file_path = Column(String(500), nullable=True)
     original_filename = Column(String(255), nullable=True)
 

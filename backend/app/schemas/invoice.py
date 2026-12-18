@@ -64,7 +64,9 @@ class InvoiceResponse(BaseModel):
 
     original_filename: Optional[str]
     created_at: datetime
-
+    
+    extracted_text: Optional[str] = None
+    
     items: list[InvoiceItemResponse] = Field(default_factory=list)
     verification_logs: list[VerificationLogResponse] = Field(
         default_factory=list

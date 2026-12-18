@@ -6,24 +6,35 @@ from app.services.ocr_service import (
     extract_scanned_pdf_text
 )
 
+
 def extract_document_text(file_path: str) -> dict:
     extension = Path(file_path).suffix.lower()
 
-    if extension == ".pdf":
-        text = extract_pdf_text(file_path)
+    try:
+        if extension == ".pdf":
+            text = extract_pdf_text(file_path)
 
-        if len(text.strip()) < 30:
-            text = extract_scanned_pdf_text(file_path)
-            method = "ocr"
+            if len(text.strip()) < 30:
+                method = "ocr"
+                text = extract_scanned_pdf_text(file_path)
+            else:
+                method = "pdf_text"
+
         else:
-            method = "pdf_text"
+            method = "ocr"
+            text = extract_image_text(file_path)
 
-    else:
-        text = extract_image_text(file_path)
-        method = "ocr"
+        return {
+            "text": text,
+            "method": method,
+            "success": bool(text.strip()),
+            "error": None
+        }
 
-    return {
-        "text": text,
-        "method": method,
-        "success": bool(text.strip())
-    }
+    except Exception as error:
+        return {
+            "text": "",
+            "method": "ocr" if extension != ".pdf" else "pdf_or_ocr",
+            "success": False,
+            "error": str(error)
+        }
