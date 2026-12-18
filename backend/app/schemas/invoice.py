@@ -73,3 +73,20 @@ class InvoiceResponse(BaseModel):
     )
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class InvoiceApprovalRequest(BaseModel):
+    reviewer_name: str = Field(min_length=2, max_length=120)
+    note: Optional[str] = Field(default=None, max_length=1000)
+    acknowledge_risks: bool = False
+
+
+class InvoiceUpdate(BaseModel):
+    vendor_name: Optional[str] = None
+    invoice_number: Optional[str] = None
+    invoice_date: Optional[date] = None
+    due_date: Optional[date] = None
+    subtotal: Optional[Decimal] = Field(default=None, ge=0)
+    tax_amount: Optional[Decimal] = Field(default=None, ge=0)
+    total_amount: Optional[Decimal] = Field(default=None, ge=0)
+    currency: str = "INR"
