@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.database import init_db
+from app.routes.invoices import router as invoice_router
 
 
 @asynccontextmanager
@@ -21,7 +22,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Allow the React frontend to communicate with the backend.
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -32,6 +33,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.include_router(invoice_router)
 
 
 @app.get("/")
