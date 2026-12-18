@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+sqlalchemy
+pydantic
+pymupdf
+pillow
+pytesseract
+google-genai
+pytest
+httpx
