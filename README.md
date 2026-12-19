@@ -108,5 +108,5 @@ I will include a relevant AI conversation share link or transcript with the subm
 
 ## Demo
 
-**Demo video:** _Add your 3–5 minute recording link before submission._  
-**Live deployment:** _Add URL if deployed; otherwise state that the project is demonstrated locally via the recording._
+**Demo video:** [CLICK HERE/VIDEO LINK](https://www.loom.com/share/00780b1efc794977aecb381a0f04ad50)
+
