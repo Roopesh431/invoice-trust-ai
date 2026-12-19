@@ -1,99 +1,112 @@
+# The Invoice That Almost Got Paid — Invoice Trust
 
-# The Invoice That Almost Got Paid – Invoice Trust AI
+**Candidate:** Lingam Roopesh  
+**Repository:** https://github.com/Roopesh431/invoice-trust-ai  
+**Role:** Associate Developer — Early Careers
 
-An AI-powered invoice extraction and verification tool designed to help accounts teams reduce manual data entry errors and identify potential duplicate payments.
+## The problem, in my words
 
-## The Problem, in My Words
+A city council accounts team receives supplier invoices as PDFs and scans. Manually retyping invoice details is slow and can introduce errors. Duplicate submissions and incorrect totals can lead to incorrect payments.
 
-Accounts teams process hundreds of supplier invoices every week. Manual data entry creates opportunities for incorrect information and duplicate payments.
+Invoice Trust is a small accounts-payable review workspace. It extracts invoice information, displays the extracted fields for checking, runs basic financial consistency and possible-duplicate checks, and records human review decisions. It is decision support for a clerk—not an automated payment system.
 
-Invoice Trust AI aims to extract invoice information, validate important fields, identify potential duplicates, and help clerks make informed approval decisions.
+## Questions I asked (and the answers), and questions I'd still ask
 
-## Current Status
+The brief does not provide operational or policy answers. I identified questions and made prototype assumptions. See [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md).
 
-- [x] Project structure initialized
-- [x] React + Vite frontend initialized
-- [x] FastAPI backend initialized
-- [x] SQLite integration configured
-- [ ] Invoice upload API
-- [ ] PDF text extraction
-- [ ] OCR processing
-- [ ] AI-powered structured extraction
-- [ ] Invoice validation
-- [ ] Duplicate detection
-- [ ] Human review dashboard
+Important questions include:
+- Which document formats, languages and file-size limits must be supported?
+- Which accounting system and supplier master data should be integrated?
+- What fields are mandatory before approval?
+- What matching rules define a duplicate?
+- Who can create, edit, verify and approve invoices?
+- What audit retention, access control and data protection policies apply?
 
-## Technology Stack
+## Assumptions I made
 
-### Frontend
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
+- PDF and common image-based invoices are in scope.
+- OCR and parsing are best-effort; extracted values must be checked against the source.
+- Missing or uncertain fields require human review, not guessing.
+- Duplicate matching is a warning, not proof of fraud or a definitive duplicate.
+- Arithmetic checks do not prove that goods/services were received or a purchase was authorised.
+- Human approval is required. Approval does not initiate or confirm payment.
+- Approved invoices are locked from ordinary editing.
+- SQLite is used for this local prototype; it is not a production multi-user database.
 
-### Backend
-- Python
-- FastAPI
-- SQLAlchemy
-- SQLite
-- PyMuPDF
-- Tesseract OCR
+## What I built and how to run it
 
-### AI
-- Google Gemini API
+### Features
+- Upload PDF/image invoices and extract text.
+- Parse vendor, invoice number, dates and monetary fields where available.
+- Display extracted data and source text for manual checking.
+- Run basic financial consistency and duplicate checks.
+- Create invoices manually.
+- Edit unapproved invoices; log changes and require verification to be rerun.
+- Record human approval with reviewer information.
+- Lock approved invoices from ordinary editing and re-verification.
+- Display invoice activity and verification history.
 
-## Project Structure
+### Technology
+- Frontend: React, TypeScript, Vite
+- Backend: Python, FastAPI
+- Database: SQLite and SQLAlchemy
+- Document processing: PyMuPDF and Tesseract OCR (where configured)
+- Frontend utilities: React Router and Lucide React
 
-backend/  - FastAPI backend
-frontend/ - React frontend
-docs/     - Project documentation
-sample_invoices/ - Test invoices
+### Prerequisites
+- Python version compatible with the backend dependencies
+- Node.js and npm
+- Tesseract OCR installed and available on PATH if scanned-image OCR is enabled
 
-## Getting Started
+### Run locally
 
-Backend:
+From the repository root, open two terminals.
 
-    cd backend
-    python -m venv venv
-    pip install -r requirements.txt
-    uvicorn app.main:app --reload
+**Backend (Windows PowerShell):**
+```powershell
+cd backend
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+If your virtual environment has a different name, activate that environment instead. API docs: `http://localhost:8000/docs`.
 
-Frontend:
+**Frontend:**
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-    cd frontend
-    npm install
-    npm run dev
+Do not commit `.env`, credentials, database files, uploaded documents, virtual environments or `node_modules`.
 
-## Design Choices
+## How I checked it works
 
-- AI extracts invoice information but does not authorize payments.
-- Deterministic validation rules check financial calculations.
-- Potential duplicate invoices are flagged for human review.
-- SQLite is used for the initial prototype.
+I prepared a 10-document synthetic test pack covering clean invoices, a duplicate candidate pair, an incorrect total, a missing invoice number, an overdue invoice, USD currency and scanned/low-quality documents.
 
-## Assumptions
+See [VERIFICATION_LOG.md](VERIFICATION_LOG.md). Fill in observed results only after running each case locally. Do not report a test as passed unless the application output has been compared with the source PDF.
 
-See docs/QUESTIONS_AND_ASSUMPTIONS.md.
+## How I used AI tools
 
-## Verification
+I used ChatGPT as a development assistant to discuss the problem, plan the workflow, explore implementation approaches, debug extraction issues, improve the interface and prepare test scenarios and documentation. I reviewed and applied changes and remain responsible for the submitted code and its behaviour.
 
-See docs/VERIFICATION_LOG.md.
+The current extraction workflow uses PDF text extraction/OCR and parsing logic. It should not be described as LLM-based invoice extraction unless the submitted code actually contains and uses such an integration.
 
-## Known Limitations
+I will include a relevant AI conversation share link or transcript with the submission. I will check that it contains no secrets, credentials or private data.
 
-This is an early-stage prototype. Extraction accuracy, OCR performance, and duplicate detection require testing against representative invoices.
+## What I'd do next with more time
 
-## How I Used AI Tools
-
-AI tools are used as development assistants and for invoice information extraction. Generated code and extraction results are reviewed and tested before use.
-
-## What I'd Do Next
-
-- Improve extraction accuracy.
-- Add confidence indicators and source evidence.
-- Improve duplicate matching.
-- Add audit logging and secure document storage.
+- Add authentication, role-based access control and multi-user audit attribution.
+- Integrate supplier master data and purchase-order matching.
+- Add field-level confidence and page/region provenance.
+- Improve duplicate matching with normalised supplier identifiers and explainable match reasons.
+- Add configurable tax rules, currencies and locale-aware dates.
+- Add automated API/integration tests and regression fixtures.
+- Add secure object storage, backups, retention controls and monitoring.
+- Integrate with the council's accounting platform only after its controls and API requirements are confirmed.
 
 ## Demo
 
-Coming soon.
+**Demo video:** _Add your 3–5 minute recording link before submission._  
+**Live deployment:** _Add URL if deployed; otherwise state that the project is demonstrated locally via the recording._
